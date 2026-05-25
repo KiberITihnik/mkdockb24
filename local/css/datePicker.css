@@ -1,0 +1,101 @@
+/* (A) POPUP */
+.picker-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background:#fff;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s;
+}
+.picker-wrap.show {
+    opacity: 1;
+    visibility: visible;
+}
+.picker-wrap .picker {
+    margin: 50vh auto 0 auto;
+    transform: translateY(-50%);
+}
+
+/* (B) CONTAINER */
+.picker {
+    max-width: 300px;
+    border: 1px solid #000;
+    background: #fff;
+    padding: 10px;
+}
+
+/* (C) MONTH + YEAR */
+.picker-m, .picker-y {
+    width: 50%;
+    padding: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* (D) DAY */
+.picker-d table {
+    color: #000;
+    border-collapse: separate;
+    width: 100%;
+    margin-top: 10px;
+}
+.picker-d table td {
+    /* width: 14.28%; 7 EQUAL COLUMNS */
+    padding: 5px;
+    text-align: center;
+}
+/* HEADER CELLS */
+.picker-d-h td {
+    font-weight: bold;
+}
+/* BLANK DATES */
+.picker-d-b {
+    background: #fff;
+}
+/* TODAY */
+.picker-d-td {
+    background: #fff;
+    border-radius: 50%;
+    color:#000
+}
+/* PICKABLE DATES */
+.picker-d-d:hover .flatpickr-day{
+    color:#fff;
+    background: #f64747;
+}
+/* UNPICKABLE DATES */
+.picker-d-dd {
+    color: #888;
+    background: #fff;
+}
+
+.flatpickr-day{
+    border: 1px solid transparent;
+    display: block;
+    height: 25px;
+    line-height: 25px;
+    padding: 0;
+    text-align: center!important;
+    width: 25px;
+    border-radius: 150px;
+    margin: 1px;
+
+}
+.picker-d-td .flatpickr-day {
+    border-color: #f64747;
+}
+.picker-d-dd .flatpickr-day{
+    background: #e6e6e6;
+}
+.picker-d-d .flatpickr-day{
+    background: #4fea83;
+}
+.date-selected{
+    background: #f64747!important;
+}
+.disable-popup-el{
+    display: none;
+}

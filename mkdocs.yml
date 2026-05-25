@@ -1,0 +1,83 @@
+site_name: Документация Битрикс24
+docs_dir: mkdocs
+
+theme:
+  name: material
+  language: ru
+  logo: assets/logo.svg        # или .png — путь относительно docs_dir
+
+  # Кастомная цветовая схема
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: dock-light
+      toggle:
+        icon: material/brightness-7
+        name: Переключить на тёмную тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: dock-dark
+      toggle:
+        icon: material/brightness-4
+        name: Переключить на светлую тему
+
+  # Дополнительно: можно скрыть автора, обновить футер и т.д.
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+
+# Подключаем кастомные CSS-файлы
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  # - git-revision-date-localized:
+  #     enable_creation_date: true
+  # section-index
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - Главная: index.md
+
+  - Архитектура:
+      - Обзор: architecture/overview.md
+      - DDD-контексты: architecture/ddd-contexts.md
+      - Технологический стек: architecture/tech-stack.md
+      - Диаграммы:
+          - C4-модель: architecture/c4-model.md
+          - Диаграмма компонентов: architecture/component-diagram.md
+
+  - Модули:
+      - CRM-расширения:
+          - Сделки: modules/crm-deals.md
+          - Контрагенты: modules/crm-companies.md
+      - Пользовательский модуль "Аналитика":
+          - Описание: modules/analytics/README.md
+          - API: modules/analytics/api.md
+          - Настройка: modules/analytics/setup.md
+
+  - Компоненты:
+      - bitrix:news.list.custom:
+          - Описание: components/bitrix-news-list-custom/README.md
+          - Параметры: components/bitrix-news-list-custom/params.md
+      - intranet:user.profile.ext:
+          - Описание: components/intranet-user-profile-ext/README.md
+
+  - Интеграции:
+      - 1С: integrations/1c.md
+      - Банк (API): integrations/bank-api.md
+      - SMS-шлюз: integrations/sms-gateway.md
+      - Внешние вебхуки: integrations/webhooks.md
+
+  - Журнал разработки:
+      - Советы и трюки: dev-journal/tips-and-tricks.md
+      - Записи по датам:
+          - 2026-02-05: dev-journal/2026-02-05_проблема-кеширования-crm.md

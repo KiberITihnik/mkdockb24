@@ -1,0 +1,93 @@
+#themesTree {
+    font-size: 16px;
+}
+
+#themesTree .jstree-icon.jstree-themeicon {
+    display: none;
+}
+#themesTree .jstree-icon.jstree-checkbox {
+    margin-right: 10px;
+}
+
+#themesTree .jstree-node.jstree-open > a[aria-level="1"] .jstree-icon.jstree-checkbox,
+#themesTree .jstree-node.jstree-closed > a[aria-level="1"] .jstree-icon.jstree-checkbox {
+    display: none;
+}
+
+#themesTree .jstree-anchor.jstree-search {
+    color: #008000;
+}
+
+#themesSearchInput {
+    margin-bottom: 20px;
+    height: 20px;
+    font-size: 16px;
+}
+
+#themesTree li {
+     margin: 6px 0;
+}
+#themesTree ul .jstree-children {
+    margin-left: 36px;
+}
+
+#themesTree .jstree-node.jstree-leaf{
+    margin-left: -25px;
+}
+
+#themesTree .jstree-default>.jstree-no-dots .jstree-closed>.jstree-ocl {
+    background-position: 0px 1px
+}
+
+#themesTree .jstree-closed > .jstree-ocl {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cline x1="25" y1="50" x2="75" y2="50" stroke="black" stroke-width="10"/%3E%3Cline x1="50" y1="25" x2="50" y2="75" stroke="black" stroke-width="10"/%3E%3C/svg%3E') !important;
+}
+
+#themesTree .jstree-open > .jstree-ocl {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cline x1="25" y1="50" x2="75" y2="50" stroke="black" stroke-width="10"/%3E%3C/svg%3E') !important;
+}
+
+#themesTree .jstree-open > .jstree-ocl,
+#themesTree .jstree-closed > .jstree-ocl {
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 24px;
+    height: 24px;
+    left: 3px;
+    top: 3px;
+    margin-right: 10px;
+}
+#themesTree .jstree-open > .jstree-ocl svg,
+#themesTree .jstree-closed > .jstree-ocl svg {
+    position: absolute;
+    left: -4px;
+    top: -4px;
+}
+
+#themesTree .jstree-wholerow-clicked {
+    background: transparent !important; /* Отмена фона */
+}
+
+.jstree-default.jstree-checkbox-selection .jstree-clicked > .jstree-checkbox,
+.jstree-default .jstree-checked > .jstree-checkbox {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none"><rect x="5" y="5" width="40" height="40" rx="5" ry="5" fill="%2302D000"/><path d="M14 24L22 34L36 15" stroke="white" stroke-width="6" fill="none"/></svg>') no-repeat center center !important;
+    width: 22px !important;
+    height: 22px !important;
+    background-size: contain !important;
+    margin-right: 10px !important;
+}
+
+.jstree-default.jstree-checkbox-selection .jstree-clicked > .jstree-checkbox:hover,
+.jstree-default .jstree-checked > .jstree-checkbox:hover {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none"><rect x="5" y="5" width="40" height="40" rx="5" ry="5" fill="%2302D000"/><path d="M14 24L22 34L36 15" stroke="white" stroke-width="6" fill="none"/></svg>') no-repeat center center !important;
+    width: 22px !important;
+    height: 22px !important;
+    background-size: contain !important;
+}
+
+#themesTree .node-text-container {
+    font-size: 12px;
+    font-style: italic;
+    text-decoration: underline;
+    color: gray;
+}

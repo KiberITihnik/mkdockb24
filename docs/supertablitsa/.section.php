@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Супертаблица";
+$arDirProperties = Array(
+
+);
+?>

@@ -1,0 +1,56 @@
+/*-----------------export_rating_summary.php-----------------------------------*/
+.main-ui-pagination-pages, .main-ui-pagination-label, .main-ui-pagination-pages-list, .main-ui-pagination-page, .main-ui-pagination-arrows, .main-ui-pagination-arrow {
+    display: inline-flex;
+}
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader::after {
+    content: "";
+    width: 60px;
+    height: 60px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #ffd700;
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/*-----------------export_rating.php-----------------------------------*/
+.main-grid-row-head {
+    background-color: #a5adb3b3;
+}
+
+.main-grid-cell-left {
+    text-align: center;
+}
+
+tr.main-grid-row[data-depth="1000"] > .main-grid-cell {
+    background-color: #a5adb370 !important;
+    font-weight: bold;
+}
+
+tr.main-grid-row[data-depth="100"] > .main-grid-cell {
+    background-color: #a5adb31c !important;
+    font-weight: bold;
+}
+
+.main-grid-head-title {
+    font-weight: bold;
+}
+
+

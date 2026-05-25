@@ -1,0 +1,23 @@
+.zni-report{
+    border-collapse: collapse;
+    border: 1px solid black;
+    text-align: center;
+
+    width: 350%;
+}
+.zni-report td{
+    vertical-align: center;
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+
+    /*background-color: red;*/
+}
+#report_list_search_container{
+    border: 1px solid grey;
+}
+.download-excel{
+    margin-top: 18px;
+    margin-left: 50px;
+}

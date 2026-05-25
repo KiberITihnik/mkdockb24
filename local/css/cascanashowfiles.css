@@ -1,0 +1,51 @@
+.tooltip{
+    position: fixed;
+    left: 40%;
+    background-color: DarkGreen;
+    border-radius: 25px;
+    top: 10%;
+    max-height: 80%;
+}
+.deal-file-table-head {
+    border: 2px rgba(0, 100, 0, 0.582) solid;
+    background-color: #fff;
+    height: 60px;
+    vertical-align: middle;
+}
+
+.deal-file-table {
+    border-color: #C8982D;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+tr.filerowselected {
+    background-color: DeepSkyBlue;
+}
+
+.main-grid-cell-inner.preview img{
+    max-height: 70px;
+    max-width: 100px;
+
+}
+.main-grid-cell-head.preview, .main-grid-cell.preview{
+    max-width: 8%;
+}
+.main-grid-row-head.deal-file-table-head :first-child, .main-grid-row.main-grid-row-body :first-child {
+    min-width: 5%;
+    vertical-align: middle;
+}
+.main-grid-row-head.deal-file-table-head :nth-child(3), .main-grid-row.main-grid-row-body:nth-child(3) {
+    min-width: 50%;
+    padding-left: 5%;
+}
+
+.main-grid-row-head.deal-file-table-head :nth-child(2) {
+    padding-left: 3%;
+}
+.main-grid-cell-inner.preview {
+    padding-left: 15%;
+}
+.main-grid-cell {
+    vertical-align: middle;
+}

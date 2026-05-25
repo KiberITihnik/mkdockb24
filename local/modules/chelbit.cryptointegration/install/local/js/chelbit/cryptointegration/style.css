@@ -1,0 +1,3 @@
+.ui-notification-balloon-content:has(.error-message) {
+    background: #d13636;
+}

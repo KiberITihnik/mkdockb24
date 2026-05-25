@@ -1,0 +1,8 @@
+.gradelist-container{
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.filter-container{
+    margin-right: 20px;
+}

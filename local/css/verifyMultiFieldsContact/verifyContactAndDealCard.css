@@ -1,0 +1,68 @@
+.my-checkbox {
+    color: #a3a9b1;
+    grid-column: span 3;
+    grid-row: 2;
+    position: relative;
+    top: -10px;
+    margin-bottom: 15px;
+}
+.verification {
+    color: #a8acb3;;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+[data-cid="CLIENT"] .crm-entity-widget-client-block {
+    margin-bottom: 0;
+}
+.box-custom-checkbox {
+    display: flex;
+    justify-content: space-between;
+}
+[data-cid="PHONE"] .crm-entity-widget-content-block-field-container.crm-entity-widget-content-block-field-container-double {
+    display: grid;
+    grid-template-columns: repeat(1, 4fr) repeat(1, 2fr) 1fr;
+    grid-gap: 10px;
+    margin-bottom: 16px;
+    -webkit-box-align: center;
+    align-items: center;
+}
+[data-cid="EMAIL"] .crm-entity-widget-content-block-field-container.crm-entity-widget-content-block-field-container-double {
+    display: grid;
+    grid-template-columns: repeat(1, 4fr) repeat(1, 2fr) 1fr;
+    grid-gap: 10px;
+    margin-bottom: 16px;
+    -webkit-box-align: center;
+    align-items: center;
+}
+.custom-popup-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border: 1px solid #ff0000;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 100000;
+}
+.custom-popup-warning {
+    font-size: 20px;
+    align-items: center;
+    color: #ff0000;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+.custom-popup-message {
+    margin-bottom: 10px;
+}
+
+.custom-popup-close-button {
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+}

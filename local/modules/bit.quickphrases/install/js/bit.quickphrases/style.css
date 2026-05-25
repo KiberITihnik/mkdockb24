@@ -1,0 +1,10 @@
+.--bit {
+    background-color: #09af3cbf;
+    margin-left: 10px;
+    border-color: white;
+}
+
+.--bit:hover {
+    background-color: #26dd5dbf;
+    border-color: white;
+}

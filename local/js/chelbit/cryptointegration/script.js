@@ -1,0 +1,1 @@
+/home/bitrix/www/local/modules/chelbit.cryptointegration/install/local/js/chelbit/cryptointegration/script.js

@@ -1,0 +1,73 @@
+.popup-text{
+    visibility: hidden;
+    width: 300px;
+    background-color: #fff;
+    color: black;
+    text-align: center;
+    border-radius: 2px;
+    padding: 15px 15px;
+    position: absolute;
+    z-index: 1;
+    transition: all 0.15s ease-out;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    margin-top: 10px;
+}
+.popuptext::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    right: 30px;
+    margin-left: -20px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: black transparent transparent transparent;
+    transform: rotate(180deg);
+}
+.information:hover .popup-text{
+    visibility: visible;
+}
+.crm-kanban-item-repeated,.crm-info-description-wrapper{
+    display: none;
+}
+.flex-parent{
+    display: flex;
+}
+.guid-position-row{
+    margin-left: 10px;
+}
+
+#entity_progress_TERMINATION > div#popup-window-content-entity_progress_TERMINATION > div > table.crm-list-end-deal-block > tbody > tr > td.crm-list-end-deal-buttons-block > a.webform-small-button-decline{
+    display: none!important;
+}
+.crm-list-end-deal-text{
+    text-align: center!important;
+}
+div.bp-task-block > p{
+    border: 4px solid red;
+    display: inline-grid;
+}
+div.bp-task-block > p > a {
+    color:red;
+    font-size: 30px;
+    font-weight: 900;
+}
+.energouchet-calendar-button {
+    margin-top: 30px;
+}
+
+div[data-cid="UF_CASCANA_FILE"] > div.ui-entity-editor-block-title { display: none}
+div[data-cid="UF_CASCANA_DOWNLOAD"] > div.ui-entity-editor-block-title { display: none}
+
+#popup-message-needRequestDocs {
+    padding-bottom: 20px;
+}
+
+.ui-entity-editor-header-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.custom-flag {
+    cursor: pointer;
+}

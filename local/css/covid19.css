@@ -1,0 +1,14 @@
+.covid19-main-bg{
+        background-color: red;
+    }
+    
+.covid19-nums-color{
+            color: red;
+}
+.sidebar-pulse-cell-l {
+    flex-wrap: wrap;
+}
+td {
+    display: table-cell;
+    vertical-align: inherit;
+}
