@@ -1,0 +1,122 @@
+site_name: BitrixCRM документация
+site_url: "https://bitrixc5.uralsbyt.ru/mkdocs/"
+repo_url: https://gitlab.uralsbyt.ru/ues-bitrix/bitrix24/crm # Укажи реальный URL, если есть, для кнопки "Edit"
+edit_uri: edit/main/mkdocs/
+docs_dir: mkdocs/
+
+copyright: Сделано командой разработки Битрикс УЭС
+
+theme:
+  name: material
+  language: ru
+  font:
+    text: 'Merriweather Sans' # Как в примере
+    code: 'Red Hat Mono'       # Как в примере
+  logo: assets/logo.svg        # Положи логотип в папку mkdocs/assets/
+
+  # Палитра цветов с переключением Темы/Светлой темы
+  palette:
+    # Dark Mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+      primary: custom          # Используем кастомный цвет
+      accent: custom
+
+    # Light Mode
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+      primary: custom          # Используем кастомный цвет
+      accent: custom
+
+  features:
+    - navigation.instant      # Мгновенная загрузка страниц (SPA feel)
+    - navigation.tracking     # Ссылка в адресной строке меняется при скролле
+    - navigation.tabs         # Вкладки верхнего уровня (если меню большое)
+    - navigation.sections     # Группировка секций в сайдбаре
+    - navigation.expand       # Раскрывать все секции по умолчанию
+    - navigation.top          # Кнопка "Наверх"
+    - search.highlight        # Подсветка найденного текста
+    - search.share            # Кнопка поделиться ссылкой на поиск
+    - content.code.copy       # Кнопка копирования кода
+    - content.tooltips        # Всплывающие подсказки
+
+# Кастомизация цветов через CSS
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      lang: ru
+  - git-revision-date-localized:
+      timezone: Asia/Yekaterinburg
+      locale: ru
+      fallback_to_build_date: true
+
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc:
+      permalink: "#"
+
+nav:
+  - 🏠 Главная: index.md
+  -  Аналитика и ЗНИ:
+       - Обзор: analyst/index.md
+       - Бизнес-процессы: analyst/BP_bitrix/index.md
+       - Задания (ЗНИ):
+           - Общий список: analyst/ZNI/index.md
+           - ЗНИ_8439543:
+               - Техзадание: analyst/ZNI/ZNI_8439543/tz.md
+               - Диаграммы: analyst/ZNI/ZNI_8439543/diagrams.md
+  - 💻 Разработка:
+      - 🏠 Обзор раздела: developer/index.md
+      - 📦 Модули:
+          - Bitrix: developer/modules/bitrix/index.md
+          - Custom: developer/modules/custom/index.md
+          - Marketplace: developer/modules/marketplace/index.md
+      - 🧩 Компоненты:
+          - Bitrix: developer/component/bitrix/index.md
+          - Custom: developer/component/custom/index.md
+      -  JS и Frontend: developer/js/sample_js_script_documentation.md
+      - 🤖 Активности:
+          - Bitrix: developer/activities/bitrix/index.md
+          - Custom: developer/activities/custom/index.md
+      - ⚰️ Legacy-код: developer/legacy-hardcode/sample_legacy-hardcode_documentation.md
+      -  Инциденты: developer/dev-journal/sample_dev-journal_documentation.md
+  - 🔄 Обновления Bitrix:
+      - 🏠 Обзор раздела: developer/upgrade-bx/index.md
+      - 📜 Журнал: developer/upgrade-bx/sample_upgrade-bx.md
+  - 🔗 Ресурсы: developer/resources/sample_resources.md
+
+
+extra:
+  social:
+    - icon: fontawesome/brands/git-alt
+      link: https://gitlab.uralsbyt.ru/ues-bitrix/bitrix24/crm
+    - icon: fontawesome/solid/envelope
+      link: mailto:support@uralsbyt.ru

@@ -1,27 +1,6 @@
-# Исключаем папку /bitrix
-/bitrix
-/bitrix_
-
 # Исключаем логи в папке local
-!/local
-#/local/EEFL/*
-/local/intdb/*
-#/local/TEFL/*
-/local/UpdateELS/CSV/*
-/local/UpdateELS/log/*
-/local/Rating/*
-/local/Logs/*
-/local/log/*
-/local/send-massenger-nodocs/param/*
-/local/send-deal-user-theme/param/*
-/local/request-suit/request-id/*
-/local/lib/services/two_comment_task/task-date/
-/local/application/app_ext_call_card/logs/*
-local/intdb
-utils/
-# исключаем загружаемые файлы
-/upload/
-/images/
+/local
+
 # различные системные папки и файлы хостингов и операционных систем
 /.configrc/
 /.ssh/
@@ -31,55 +10,3 @@ utils/
 *.csv
 *.pdf
 *.dsv
-
-# исключаем все текстовые и подобные ресурсы (на нашей практике они всегда излишни)
-*.xml
-*.html
-*.txt
-*.log
-*.done
-*.css.map
-
-# архивы, включая многотомные
-*.zip
-*.zip*
-*.tar
-*.tar*
-*.enc
-*.enc*
-*.gz
-*.gz*
-*.tgz
-*.tgz*
-*.sql
-*.rar
-.hg
-.ftpconfig
-*.doc
-*.docx
-*.rtf
-*.xls
-*.xlsx
-*.ppt
-*.pptx
-*.psd
-*.psb
-*.sketch
-core.*
-
-# однако храним robots.txt — он нужен
-!/robots.txt
-
-# composer
-composer.phar
-/local/php_interface/vendor/*
-
-# исключаем всякое от node.js
-node_modules
-bower_components
-.grunt
-.npm
-.env
-
-# и логи xhprof напоследок
-/xhprof/logs

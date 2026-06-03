@@ -1,0 +1,142 @@
+/* mkdocs/stylesheets/extra.css */
+
+/* 1. Стили для верхней шапки и вкладок (Tabs) */
+.md-header,
+.md-tabs {
+    background-color: #f8f9fa !important;
+    color: #212529 !important; /* Темный текст для контраста */
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Цвет текста заголовка сайта (слева) */
+.md-header__title {
+    color: #3ba861 !important; /* Зеленый заголовок */
+}
+
+/* 2. Стили для ссылок в верхнем меню (вкладок) */
+.md-tabs__link {
+    color: #fcaf21 !important; /* Оранжевый цвет кнопок */
+    opacity: 1 !important;     /* Убираем стандартную прозрачность */
+    font-weight: 600;
+    transition: color 0.2s ease-in-out;
+}
+
+/* 3. Ховер эффект (наведение) - становится зеленым */
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+    color: #3ba861 !important; /* Зеленый при наведении и активный */
+}
+
+/* 4. Активная вкладка (подчеркивание или фон) */
+.md-tabs__item--active {
+    border-bottom: 2px solid #3ba861;
+}
+
+/* 5. Адаптация для темной темы (если пользователь переключит) */
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs {
+    background-color: #1e1e1e !important; /* Темный фон для темной темы */
+    border-bottom: 1px solid #333;
+    color: #fff !important;
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link {
+    color: #fcaf21 !important; /* Оранжевый остается */
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link:hover,
+[data-md-color-scheme="slate"] .md-tabs__item--active .md-tabs__link {
+    color: #3ba861 !important; /* Зеленый остается */
+}
+
+/* Опционально: Цвет поиска и иконок в шапке */
+.md-search__input,
+.md-icon {
+    color: #3ba861 !important;
+}
+
+/* mkdocs/stylesheets/extra.css */
+
+/* Контейнер сетки: добавляем отступы между карточками */
+.md-typeset .grid.cards > ul {
+    gap: 3rem; /* Расстояние между карточками (было меньше) */
+}
+
+/* Базовый стиль карточки: Оранжевый с прозрачностью 90% */
+.md-typeset .grid.cards > ul > li {
+    /* #fcaf21 в RGB это 252, 175, 33. Alpha 0.8 */
+    background-color: rgba(252, 175, 33, 0.9) !important;
+    border: none !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    transition: all 0.3s ease-in-out !important;
+    color: #fff !important;
+    border-radius: 8px; /* Скруглим углы для красоты */
+}
+
+/* Стиль заголовка внутри карточки */
+.md-typeset .grid.cards > ul > li strong,
+.md-typeset .grid.cards > ul > li b {
+    color: #fff !important;
+    font-size: 1.1em;
+}
+
+/* Стиль ссылки внутри карточки */
+.md-typeset .grid.cards > ul > li a {
+    color: #fff !important;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Эффект при наведении: Зеленый с прозрачностью 90% */
+.md-typeset .grid.cards > ul > li:hover {
+    /* #3ba861 в RGB это 59, 168, 97. Alpha 0.8 */
+    background-color: rgba(59, 168, 97, 0.9) !important;
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2) !important;
+    cursor: pointer;
+}
+
+/* Иконки внутри карточек делаем белыми */
+.md-typeset .grid.cards > ul > li .twemoji,
+.md-typeset .grid.cards > ul > li svg {
+    fill: #fff !important;
+    color: #fff !important;
+}
+
+/* Разделительная линия внутри карточки */
+.md-typeset .grid.cards > ul > li hr {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Маленькая овальная кнопка */
+.md-typeset .md-button.btn-small-oval {
+    padding: 0.4em 1.2em;       /* Меньше отступы внутри */
+    font-size: 0.85em;          /* Шрифт чуть меньше */
+    border-radius: 50px;        /* Делает кнопку овальной */
+    min-width: auto;            /* Убирает минимальную ширину */
+    display: inline-flex;       /* Выравнивание иконки и текста */
+    align-items: center;
+    gap: 0.5em;                 /* Расстояние между иконкой и текстом */
+}
+
+/* Цвета для кнопки (можно переопределить под твои цвета) */
+.md-typeset .md-button.btn-small-oval.md-button--primary {
+    background-color: #fcaf21;  /* Оранжевый фон */
+    border-color: #fcaf21;
+    color: #fff !important;     /* Белый текст */
+}
+
+.md-typeset .md-button.btn-small-oval.md-button--primary:hover {
+    background-color: #3ba861;  /* Зеленый при наведении */
+    border-color: #3ba861;
+}
+
+/* Принудительно делаем сетку из одной колонки на всю ширину */
+.grid-full-width {
+    grid-template-columns: 1fr !important;
+}
+
+/* Опционально: немного увеличим отступы внутри карточек для красоты */
+.grid-full-width .card {
+    padding: 1.2rem !important;
+}
