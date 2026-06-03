@@ -1,3 +1,0 @@
-<?
-$sSectionName="task_report";
-?>

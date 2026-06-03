@@ -1,1 +1,0 @@
-/home/bitrix/www/local/modules/chelbit.taskdoctemplates/install/local/js/chelbit/taskdoc/bundle.config.js

@@ -1,1 +1,0 @@
-/home/bitrix/www/local/modules/chelbit.cryptointegration/install/local/js/chelbit/cryptointegration/cadesplugin_api.js
