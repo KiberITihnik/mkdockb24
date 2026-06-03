@@ -9,6 +9,7 @@ cache:
     - venv/
 
 before_script:
+  - apt-get update && apt-get install -y git
   - python -V
   - pip install -r requirements.txt
 
