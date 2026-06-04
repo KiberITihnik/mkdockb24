@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  docs:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      # Монтируем текущую папку, чтобы изменения отображались в реальном времени
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1

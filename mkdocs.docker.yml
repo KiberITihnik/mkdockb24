@@ -1,0 +1,93 @@
+INHERIT: mkdocs.nav.yml
+
+site_name: BitrixCRM документация
+site_url: "https://bitrixc5.uralsbyt.ru/mkdocs/"
+repo_url: https://gitlab.uralsbyt.ru/ues-bitrix/bitrix24/crm # Укажи реальный URL, если есть, для кнопки "Edit"
+edit_uri: edit/main/mkdocs/
+docs_dir: mkdocs/
+
+copyright: Сделано командой разработки Битрикс УЭС
+
+theme:
+  name: material
+  language: ru
+  font:
+    text: 'Merriweather Sans' # Как в примере
+    code: 'Red Hat Mono'       # Как в примере
+  logo: assets/logo.svg        # Положи логотип в папку mkdocs/assets/
+
+  # Палитра цветов с переключением Темы/Светлой темы
+  palette:
+    # Dark Mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+      primary: custom          # Используем кастомный цвет
+      accent: custom
+
+    # Light Mode
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+      primary: custom          # Используем кастомный цвет
+      accent: custom
+
+  features:
+    - navigation.instant      # Мгновенная загрузка страниц (SPA feel)
+    - navigation.tracking     # Ссылка в адресной строке меняется при скролле
+    - navigation.tabs         # Вкладки верхнего уровня (если меню большое)
+    - navigation.sections     # Группировка секций в сайдбаре
+    - navigation.expand       # Раскрывать все секции по умолчанию
+    - navigation.top          # Кнопка "Наверх"
+    - search.highlight        # Подсветка найденного текста
+    - search.share            # Кнопка поделиться ссылкой на поиск
+    - content.code.copy       # Кнопка копирования кода
+    - content.tooltips        # Всплывающие подсказки
+
+# Кастомизация цветов через CSS
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      lang: ru
+  # - git-revision-date-localized:
+  #     timezone: Asia/Yekaterinburg
+  #     locale: ru
+  #     fallback_to_build_date: true
+
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc:
+      permalink: "#"
+
+extra:
+  social:
+    - icon: fontawesome/brands/git-alt
+      link: https://gitlab.uralsbyt.ru/ues-bitrix/bitrix24/crm
+    - icon: fontawesome/solid/envelope
+      link: mailto:support@uralsbyt.ru

@@ -16,7 +16,9 @@ before_script:
 pages:
   stage: deploy
   script:
-    - mkdocs build --site-dir public
+    - chmod +x build.sh       # Делаем скрипт исполняемым (на всякий случай)
+    - ./build.sh
+    - mkdocs build --site-dir public # Затем собираем документацию
   artifacts:
     paths:
       - public
