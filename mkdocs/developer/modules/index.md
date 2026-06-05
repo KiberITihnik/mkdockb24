@@ -34,7 +34,7 @@ hide:
     ---
     Пример написания документации модулей.
 
-    [:octicons-arrow-right-24: Шаблон модуля](sample/sample_template_documentation.md)
+    [:octicons-arrow-right-24: Шаблон модуля](developer/modules/sample/sample_template_documentation.md)
 
 
 </div>
