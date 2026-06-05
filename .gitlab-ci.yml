@@ -13,12 +13,72 @@ before_script:
   - python -V
   - pip install -r requirements.txt
 
+# 🛡️ Джоба-страж: Проверяет, не полез ли кто-то не в свои файлы
+check_allowed_paths:
+  stage: test
+  script:
+    - echo "🔒 Проверка разрешенных путей..."
+    # Получаем список всех измененных файлов в текущем коммите/ветке
+    - |
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
+        CHANGED_FILES=$(git diff --name-only $CI_MERGE_REQUEST_DIFF_BASE_SHA $CI_COMMIT_SHA)
+      else
+        # Если это не MR, сравниваем с предыдущим коммитом
+        CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD)
+      fi
+      
+      echo "Измененные файлы:"
+      echo "$CHANGED_FILES"
+
+      # Проверяем каждый файл
+      FORBIDDEN=false
+      while IFS= read -r file; do
+        # Разрешаем: папку mkdocs/, файл навигации, конфиги сборки и CI
+        if [[ "$file" == mkdocs/* ]] || \
+           [[ "$file" == "mkdocs.nav.yml" ]] || \
+           [[ "$file" == "mkdocs.yml" ]] || \
+           [[ "$file" == "mkdocs.docker.yml" ]] || \
+           [[ "$file" == ".gitlab-ci.yml" ]] || \
+           [[ "$file" == "Dockerfile" ]] || \
+           [[ "$file" == "docker-compose.yml" ]] || \
+           [[ "$file" == "build.sh" ]] || \
+           [[ "$file" == "requirements.txt" ]] || \
+           [[ "$file" == "README.md" ]] || \
+           [[ "$file" == ".gitignore" ]] || \
+           [[ "$file" == ".dockerignore" ]]; then
+          echo "✅ Разрешено: $file"
+        else
+          echo "❌ ЗАПРЕЩЕНО: $file"
+          FORBIDDEN=true
+        fi
+      done <<< "$CHANGED_FILES"
+
+      if [ "$FORBIDDEN" = true ]; then
+        echo "🚫 ОШИБКА: Обнаружены изменения в запрещенных файлах!"
+        exit 1
+      fi
+    - echo "✅ Все изменения в разрешенных зонах."
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH != "main"
+
+# Основная проверка документации
+test_docs:
+  stage: test
+  script:
+    - mkdocs build --strict --site-dir /tmp/test_build
+  needs: ["check_allowed_paths"] # Запускается только если страж пропустил
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# Деплой
 pages:
   stage: deploy
   script:
-    - chmod +x build.sh       # Делаем скрипт исполняемым (на всякий случай)
+    - chmod +x build.sh
     - ./build.sh
-    - mkdocs build --site-dir public # Затем собираем документацию
+    - mkdocs build --site-dir public
   artifacts:
     paths:
       - public
