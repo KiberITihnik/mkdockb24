@@ -17,7 +17,7 @@ nav:
       - 🧩 Компоненты:
           - Bitrix: developer/component/bitrix/index.md
           - Custom: developer/component/custom/index.md
-      -  JS и Frontend: developer/js/sample_js_script_documentation.md
+      -  JS и Frontend: developer/js/index.md
       - 🤖 Активности:
           - Bitrix: developer/activities/bitrix/index.md
           - Custom: developer/activities/custom/index.md
