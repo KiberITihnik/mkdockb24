@@ -22,7 +22,7 @@ nav:
           - Bitrix: developer/activities/bitrix/index.md
           - Custom: developer/activities/custom/index.md
       - ⚰️ Legacy-код: developer/legacy-hardcode/sample_legacy-hardcode_documentation.md
-      -  Инциденты: developer/dev-journal/sample_dev-journal_documentation.md
+      -  Инциденты: developer/dev-journal/index.md
   - 🔄 Обновления Bitrix:
       - 🏠 Обзор раздела: developer/upgrade-bx/index.md
       - 📜 Журнал: developer/upgrade-bx/sample_upgrade-bx.md

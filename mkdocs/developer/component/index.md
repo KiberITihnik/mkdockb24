@@ -42,7 +42,6 @@ hide:
     *   Используемые таблицы БД.
     *   API методы (если есть).
     *   Зависимости от других систем (1С, внешние сервисы).
-3.  При создании нового модуля используйте **[Шаблон разработки](sample/sample_template_documentation.md)**. [📥 Скачать шаблон](sample_template_documentation.txt){ .md-button .md-button--primary .btn-small-oval download="module_template.md" }
 
 !!! tip "Рекомендация"
 Все новые модули должны размещаться в папке `/local/modules/`. Изменения в ядре (`bitrix/modules/`) запрещены без согласования с архитектором.
