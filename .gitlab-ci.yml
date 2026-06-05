@@ -18,22 +18,18 @@ check_allowed_paths:
   stage: test
   script:
     - echo "🔒 Проверка разрешенных путей..."
-    # Получаем список всех измененных файлов в текущем коммите/ветке
     - |
       if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
         CHANGED_FILES=$(git diff --name-only $CI_MERGE_REQUEST_DIFF_BASE_SHA $CI_COMMIT_SHA)
       else
-        # Если это не MR, сравниваем с предыдущим коммитом
         CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD)
       fi
       
       echo "Измененные файлы:"
       echo "$CHANGED_FILES"
 
-      # Проверяем каждый файл
       FORBIDDEN=false
       while IFS= read -r file; do
-        # Разрешаем: папку mkdocs/, файл навигации, конфиги сборки и CI
         if [[ "$file" == mkdocs/* ]] || \
            [[ "$file" == "mkdocs.nav.yml" ]] || \
            [[ "$file" == "mkdocs.yml" ]] || \
@@ -67,7 +63,9 @@ test_docs:
   stage: test
   script:
     - mkdocs build --strict --site-dir /tmp/test_build
-  needs: ["check_allowed_paths"] # Запускается только если страж пропустил
+  needs: 
+    - job: check_allowed_paths
+      optional: true
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == "main"
