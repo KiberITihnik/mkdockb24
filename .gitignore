@@ -1,13 +1,1 @@
-# Исключаем логи в папке local
-/local
-
-# различные системные папки и файлы хостингов и операционных систем
-/.configrc/
-/.ssh/
-/.idea/
-
-# -------------------------- Исключаем все csv и pdf ------------------------- #
-*.csv
-*.pdf
-*.dsv
-
+Nothing needs to be added to .gitignore since the changes only include markdown documentation files (.md) which are source files that should be tracked in version control.
